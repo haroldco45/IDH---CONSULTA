@@ -3,42 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consulta IDH - Regiones</title>
+    <title>Buscador IDH | Vibras Positivas</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+<body class="bg-gray-50 min-h-screen font-sans">
 
-    <header class="mb-10 text-center">
-        <h1 class="text-3xl font-bold text-blue-800">Buscador de IDH</h1>
-        <p class="text-gray-600">Consulta el Índice de Desarrollo Humano por región</p>
+    <header class="gradient-bg text-white py-12 px-4 text-center shadow-lg">
+        <h1 class="text-4xl font-extrabold mb-2">Buscador de IDH</h1>
+        <p class="text-blue-100 opacity-90">Análisis del Índice de Desarrollo Humano por Región</p>
     </header>
 
-    <main class="w-full max-w-md bg-white p-6 rounded-lg shadow-lg">
-        <div class="mb-4">
-            <label for="regionInput" class="block text-sm font-medium text-gray-700">Nombre de la Región/País</label>
-            <input type="text" id="regionInput" placeholder="Ej: Colombia, Antioquia..." 
-                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+    <main class="max-w-4xl mx-auto -mt-8 px-4 pb-12">
+        <div class="bg-white rounded-xl shadow-2xl p-6 mb-8">
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="text" id="regionInput" placeholder="Escribe una región (Ej: Colombia, Antioquia...)" 
+                    class="flex-grow px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none transition">
+                <button onclick="buscarIDH()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                    Consultar
+                </button>
+            </div>
+            <p class="text-xs text-gray-400 mt-2 text-center md:text-left">Datos disponibles: Colombia, Antioquia, Caucasia, Noruega, Suiza.</p>
         </div>
-        <button onclick="buscarIDH()" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition">
-            Consultar
-        </button>
 
-        <div id="resultado" class="mt-6 hidden">
-            <div class="border-t pt-4">
-                <h2 id="nombreRegion" class="text-xl font-bold text-gray-800"></h2>
-                <p class="text-sm text-gray-500 mb-2">Categoría: <span id="categoria" class="font-semibold"></span></p>
-                <div class="flex items-center justify-between bg-blue-50 p-4 rounded-lg">
-                    <span class="text-gray-700 font-medium">Puntaje IDH:</span>
-                    <span id="valorIDH" class="text-2xl font-bold text-blue-600"></span>
+        <div id="resultado" class="hidden transform transition-all duration-500 scale-95 opacity-0">
+            <div class="bg-white border-l-8 border-purple-500 rounded-lg shadow-md p-6 mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 id="nombreRegion" class="text-3xl font-bold text-gray-800 uppercase tracking-tight"></h2>
+                        <p class="text-gray-500 uppercase text-xs font-bold tracking-widest mt-1">Categoría: <span id="categoria" class="text-purple-600"></span></p>
+                    </div>
+                    <div class="text-center bg-gray-100 p-4 rounded-xl">
+                        <span class="block text-gray-400 text-xs font-bold">VALOR IDH</span>
+                        <span id="valorIDH" class="text-4xl font-black text-gray-800"></span>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <section class="bg-white rounded-xl shadow-md p-8 text-gray-700 leading-relaxed">
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">¿Qué es el IDH?</h3>
+            <p class="mb-4">
+                El <strong>Índice de Desarrollo Humano (IDH)</strong> mide los logros promedio de un país o región en tres dimensiones clave:
+            </p>
+            <ul class="list-disc pl-5 mb-6 space-y-2">
+                <li><strong>Salud:</strong> Esperanza de vida al nacer.</li>
+                <li><strong>Educación:</strong> Años promedio de escolaridad y años esperados.</li>
+                <li><strong>Nivel de vida:</strong> Ingreso Nacional Bruto (INB) per cápita.</li>
+            </ul>
+
+            <div class="bg-purple-50 p-4 rounded-lg mb-6 border border-purple-100">
+                <h4 class="font-bold text-purple-800 mb-2 italic text-sm">Fórmula Matemática:</h4>
+                <p class="text-center text-lg font-serif">
+                    IDH = ∛(I<sub>Salud</sub> × I<sub>Educación</sub> × I<sub>Ingresos</sub>)
+                </p>
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-800 mb-2">Escala de Calificación</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-xs font-bold">
+                <div class="bg-green-100 text-green-800 p-2 rounded">MUY ALTO (>0.800)</div>
+                <div class="bg-blue-100 text-blue-800 p-2 rounded">ALTO (0.700 - 0.799)</div>
+                <div class="bg-yellow-100 text-yellow-800 p-2 rounded">MEDIO (0.550 - 0.699)</div>
+                <div class="bg-red-100 text-red-800 p-2 rounded">BAJO (<0.550)</div>
+            </div>
+        </section>
     </main>
 
-    <footer class="mt-auto pt-10 text-gray-400 text-sm">
-        <p>© 2026 Vibras Positivas - Derechos Reservados</p>
+    <footer class="text-center py-8 text-gray-500 border-t bg-white mt-10">
+        <p class="font-bold">© 2026 Vibras Positivas</p>
+        <p class="text-xs mt-1">Desarrollado para el análisis de bienestar regional.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+        const datosIDH = {
+            "colombia": { valor: 0.767, categoria: "Alto" },
+            "antioquia": { valor: 0.772, categoria: "Alto" },
+            "noruega": { valor: 0.957, categoria: "Muy Alto" },
+            "suiza": { valor: 0.962, categoria: "Muy Alto" },
+            "caucasia": { valor: 0.710, categoria: "Alto (Regional)" }
+        };
+
+        function buscarIDH() {
+            const rawInput = document.getElementById('regionInput').value.toLowerCase();
+            const resDiv = document.getElementById('resultado');
+            
+            // Lógica flexible para encontrar palabras clave dentro del texto
+            let claveEncontrada = Object.keys(datosIDH).find(key => rawInput.includes(key));
+
+            if (claveEncontrada) {
+                const data = datosIDH[claveEncontrada];
+                
+                // Actualizar interfaz
+                document.getElementById('nombreRegion').innerText = claveEncontrada;
+                document.getElementById('valorIDH').innerText = data.valor.toFixed(3);
+                document.getElementById('categoria').innerText = data.categoria;
+
+                // Animación de entrada
+                resDiv.classList.remove('hidden');
+                setTimeout(() => {
+                    resDiv.classList.remove('scale-95', 'opacity-0');
+                    resDiv.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                alert("No se encontraron datos para esa búsqueda. Intenta con 'Colombia' o 'Antioquia'.");
+                resDiv.classList.add('hidden', 'scale-95', 'opacity-0');
+            }
+        }
+
+        // Permitir búsqueda al presionar "Enter"
+        document.getElementById('regionInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') buscarIDH();
+        });
+    </script>
 </body>
 </html>
