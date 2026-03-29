@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta IDH - Regiones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+
+    <header class="mb-10 text-center">
+        <h1 class="text-3xl font-bold text-blue-800">Buscador de IDH</h1>
+        <p class="text-gray-600">Consulta el Índice de Desarrollo Humano por región</p>
+    </header>
+
+    <main class="w-full max-w-md bg-white p-6 rounded-lg shadow-lg">
+        <div class="mb-4">
+            <label for="regionInput" class="block text-sm font-medium text-gray-700">Nombre de la Región/País</label>
+            <input type="text" id="regionInput" placeholder="Ej: Colombia, Antioquia..." 
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <button onclick="buscarIDH()" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition">
+            Consultar
+        </button>
+
+        <div id="resultado" class="mt-6 hidden">
+            <div class="border-t pt-4">
+                <h2 id="nombreRegion" class="text-xl font-bold text-gray-800"></h2>
+                <p class="text-sm text-gray-500 mb-2">Categoría: <span id="categoria" class="font-semibold"></span></p>
+                <div class="flex items-center justify-between bg-blue-50 p-4 rounded-lg">
+                    <span class="text-gray-700 font-medium">Puntaje IDH:</span>
+                    <span id="valorIDH" class="text-2xl font-bold text-blue-600"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto pt-10 text-gray-400 text-sm">
+        <p>© 2026 Vibras Positivas - Derechos Reservados</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
